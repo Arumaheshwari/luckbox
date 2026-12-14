@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% block title %}LuckBox – 6 party games in one box{% endblock %}
+
+{% block content %}
+<main>
+  <section class="hero">
+    <img class="hero-logo" src="{{ url_for('static', filename='img/luckbox_logo.png') }}"
+         alt="LuckBox logo: a gold coin styled as a clock face with dice, coins, a wheel and a word puzzle"
+         width="260" height="260">
+    <div class="hero-copy">
+      <h1>Six party games in one box.</h1>
+      <p>Roll, pick, call, spin, flip and guess, right on your phone or laptop. Lose a round? The wheel decides your punishment.</p>
+      <div class="jump" aria-label="Jump to a game">
+        <a href="#dice">Dice</a>
+        <a href="#picker">Number picker</a>
+        <a href="#tambola">Tambola</a>
+        <a href="#bottle">Spin the bottle</a>
+        <a href="#coin">Coin flip</a>
+        <a href="#word">Word guess</a>
+        <a class="hot" href="{{ url_for('punishment_wheel') }}">Punishment wheel</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="games">
+
+    <!-- 1 · 3D DICE -->
+    <section class="card" id="dice"
+      style="--card-bg:linear-gradient(150deg,#ff6b6b 0%,#ff9f43 52%,#ffd23f 100%);--b1:#ff4d5e;--b2:#c4123f">
+      <h2 class="badge"><span aria-hidden="true">🎲</span> 3D Dice Roller</h2>
+      <div class="panel">
+        <div class="row between">
+          <span class="lbl" id="dice-lbl">How many dice?</span>
+          <div class="stepper" id="dice-stepper" role="group" aria-labelledby="dice-lbl">
+            <button type="button" data-dir="-1" aria-label="Fewer dice">−</button>
+            <output aria-live="polite">2</output>
+            <button type="button" data-dir="1" aria-label="More dice">+</button>
+          </div>
+        </div>
+        <div class="dice-stage" id="dice-stage" data-n="2"></div>
+        <button class="btn primary big" id="dice-roll" type="button">Roll</button>
+        <div class="stat">
+          <span>Total</span>
+          <strong id="dice-total" aria-live="polite">–</strong>
+        </div>
+        <div>
+          <span class="lbl small">Roll history</span>
+          <div class="chips" id="dice-history" aria-label="Recent rolls"><span class="muted">No rolls yet</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · RANDOM NUMBER PICKER -->
+    <section class="card" id="picker"
+      style="--card-bg:linear-gradient(150deg,#00d9ff 0%,#35f0b0 50%,#c6ff3d 100%);--b1:#0aa38a;--b2:#05607f">
+      <h2 class="badge"><span aria-hidden="true">🔢</span> Random Number Picker</h2>
+      <div class="panel">
+        <div class="two-col">
+          <label class="field"><span class="lbl">Min</span>
+            <input class="input" id="pick-min" type="number" inputmode="numeric" step="1" value="1"></label>
+          <label class="field"><span class="lbl">Max</span>
+            <input class="input" id="pick-max" type="number" inputmode="numeric" step="1" value="100"></label>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="pick-norepeat">
+          <span class="track" aria-hidden="true"></span>
+          <span>No repeats</span>
+        </label>
+        <div class="number-frame">
+          <div class="big-number" id="pick-number" style="--len:1" aria-live="polite">?</div>
+        </div>
+        <p class="msg" id="pick-msg" role="status">Choose a range and press Pick.</p>
+        <div class="row">
+          <button class="btn primary big grow" id="pick-btn" type="button">Pick number</button>
+          <button class="btn secondary" id="pick-reset" type="button">Reset</button>
+        </div>
+        <div>
+          <span class="lbl small">Recent picks</span>
+          <div class="chips" id="pick-history"><span class="muted">Nothing picked yet</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · TAMBOLA -->
+    <section class="card" id="tambola"
+      style="--card-bg:linear-gradient(150deg,#10d98a 0%,#ff9d2e 52%,#ff2fb3 100%);--b1:#e0237a;--b2:#8a17b8">
+      <h2 class="badge"><span aria-hidden="true">🎱</span> Tambola Auto-Caller</h2>
+      <div class="panel">
+        <div class="row between">
+          <span class="lbl" id="tb-size-lbl">Board</span>
+          <div class="seg" role="group" aria-labelledby="tb-size-lbl">
+            <button type="button" class="on" data-size="90" aria-pressed="true">1–90</button>
+            <button type="button" data-size="100" aria-pressed="false">1–100</button>
+          </div>
+        </div>
+        <div class="caller">
+          <div class="ball" id="tb-ball" aria-live="polite" aria-label="Current number"><span id="tb-current">–</span></div>
+          <div class="caller-side">
+            <div class="countdown" aria-label="Time until next number">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <circle class="ring-bg" cx="30" cy="30" r="26"/>
+                <circle class="ring" id="tb-ring" cx="30" cy="30" r="26"/>
+              </svg>
+              <span id="tb-count">5</span>
+            </div>
+            <div>
+              <span class="lbl small">Last 3 called</span>
+              <div class="chips" id="tb-last"><span class="muted">None yet</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="msg" id="tb-status" role="status">Numbers are shuffled. Press Start to call one every 5 seconds.</p>
+        <div class="btn-grid">
+          <button class="btn primary" id="tb-start" type="button">Start</button>
+          <button class="btn secondary" id="tb-next" type="button">Next number</button>
+          <button class="btn secondary" id="tb-mute" type="button" aria-pressed="false">Voice on</button>
+          <button class="btn secondary" id="tb-shuffle" type="button">Reshuffle</button>
+        </div>
+        <div class="tb-grid" id="tb-grid" aria-label="Number board"></div>
+        <p class="msg small" id="tb-count-line"></p>
+      </div>
+    </section>
+
+    <!-- 4 · SPIN THE BOTTLE -->
+    <section class="card" id="bottle"
+      style="--card-bg:linear-gradient(150deg,#ff4d6d 0%,#ffb703 25%,#3ddc97 50%,#3aa0ff 75%,#b66bff 100%);--b1:#7c3aed;--b2:#2250d8">
+      <h2 class="badge"><span aria-hidden="true">🍾</span> 3D Spin the Bottle</h2>
+      <div class="panel">
+        <div class="row between">
+          <span class="lbl" id="sb-lbl">Players</span>
+          <div class="stepper" id="sb-stepper" role="group" aria-labelledby="sb-lbl">
+            <button type="button" data-dir="-1" aria-label="Fewer players">−</button>
+            <output aria-live="polite">6</output>
+            <button type="button" data-dir="1" aria-label="More players">+</button>
+          </div>
+        </div>
+        <div class="dial" id="sb-dial">
+          <div class="dial-ticks" aria-hidden="true"></div>
+          <div class="dial-nodes" id="sb-nodes"></div>
+          <div class="bottle-shadow">
+            <div class="bottle" id="sb-bottle" aria-hidden="true">
+              <i class="pointer"></i>
+              <i class="cap"></i>
+              <i class="neck"></i>
+              <i class="body"><i class="label"></i><i class="shine"></i></i>
+            </div>
+          </div>
+          <div class="hub" aria-hidden="true"></div>
+        </div>
+        <div class="result" id="sb-result" role="status">Press Start / Spin</div>
+        <button class="btn primary big" id="sb-spin" type="button">Start / Spin</button>
+      </div>
+    </section>
+
+    <!-- 5 · COIN FLIP -->
+    <section class="card" id="coin"
+      style="--card-bg:linear-gradient(150deg,#ffd23f 0%,#e0245e 52%,#19d3c5 100%);--b1:#d0123f;--b2:#7a0b3c">
+      <h2 class="badge"><span aria-hidden="true">🪙</span> 3D Coin Flip</h2>
+      <div class="panel">
+        <div class="coin-stage" id="coin-stage">
+          <div class="coin-hop" id="coin-hop">
+            <button class="coin" id="coin-el" type="button" aria-label="Flip the coin"></button>
+          </div>
+          <div class="coin-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="result" id="coin-result" role="status">Tap the coin or press Flip</div>
+        <div class="row">
+          <button class="btn primary big grow" id="coin-flip" type="button">Flip</button>
+          <button class="btn secondary" id="coin-reset" type="button">Reset tally</button>
+        </div>
+        <div class="toggles">
+          <label class="switch"><input type="checkbox" id="coin-bo3"><span class="track" aria-hidden="true"></span><span>Best of 3</span></label>
+          <label class="switch"><input type="checkbox" id="coin-custom"><span class="track" aria-hidden="true"></span><span>Custom labels</span></label>
+        </div>
+        <div class="two-col" id="coin-labels" hidden>
+          <label class="field"><span class="lbl">Option 1</span>
+            <input class="input" id="coin-la" maxlength="14" value="Pizza" autocomplete="off"></label>
+          <label class="field"><span class="lbl">Option 2</span>
+            <input class="input" id="coin-lb" maxlength="14" value="Movie" autocomplete="off"></label>
+        </div>
+        <div class="tally" id="coin-tally"></div>
+      </div>
+    </section>
+
+    <!-- 6 · VOWEL-CLUE WORD GUESS -->
+    <section class="card" id="word"
+      style="--card-bg:linear-gradient(150deg,#ffe94d 0%,#ff7eb6 55%,#d9267d 100%);--b1:#d1115f;--b2:#7e0f77">
+      <h2 class="badge"><span aria-hidden="true">🔤</span> Vowel-Clue Word Guess</h2>
+      <div class="panel">
+        <div id="wg-setup">
+          <label class="field" for="wg-secret"><span class="lbl">Secret word or phrase (up to 5 words)</span></label>
+          <div class="row nowrap">
+            <input class="input" id="wg-secret" type="password" maxlength="60" autocomplete="off"
+                   autocapitalize="off" spellcheck="false" placeholder="e.g. game night">
+            <button class="btn secondary" id="wg-peek" type="button" aria-pressed="false">Show</button>
+          </div>
+          <p class="msg small">Only the player who sets the word should look. The guesser sees just the vowels.</p>
+          <p class="error" id="wg-error" role="alert" hidden></p>
+          <button class="btn primary big" id="wg-start" type="button">Start game</button>
+        </div>
+
+        <div id="wg-play" hidden>
+          <div class="lives" id="wg-lives" role="img" aria-label="5 chances left"></div>
+          <div class="tiles" id="wg-tiles" aria-live="polite"></div>
+          <p class="msg" id="wg-msg" role="status"></p>
+          <div class="kbd" id="wg-kbd" role="group" aria-label="Guess a letter"></div>
+          <div class="row nowrap" id="wg-solve-row">
+            <input class="input" id="wg-solve" placeholder="Solve the whole phrase" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Solve the whole phrase">
+            <button class="btn primary" id="wg-solve-btn" type="button">Solve</button>
+          </div>
+          <div class="banner" id="wg-banner" hidden></div>
+          <button class="btn secondary" id="wg-new" type="button">New game</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/games.js') }}?v={{ v }}"></script>
+{% endblock %}

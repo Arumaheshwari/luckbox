@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}LuckBox – party games{% endblock %}</title>
+  <meta name="description" content="LuckBox: dice, number picker, tambola caller, spin the bottle, coin flip, word guess and a punishment wheel.">
+  <meta name="theme-color" content="#3a2213">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v={{ v }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('hub') }}" aria-label="LuckBox home">
+      <img src="{{ url_for('static', filename='img/luckbox_logo.png') }}" alt="" width="48" height="48">
+      <span class="wordmark" aria-hidden="true"><span class="l">LUCK</span><span class="b">BOX</span></span>
+    </a>
+    <nav aria-label="Main">
+      {% if active == 'wheel' %}
+        <a class="navlink" href="{{ url_for('hub') }}"><span aria-hidden="true">←</span> <span class="nl-long">Back to games</span><span class="nl-short">Games</span></a>
+      {% else %}
+        <a class="navlink" href="{{ url_for('punishment_wheel') }}"><span aria-hidden="true">🎡</span> <span class="nl-long">Punishment Wheel</span><span class="nl-short">Wheel</span></a>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">LuckBox · pass the phone, play the game</footer>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-text">
+    <form method="dialog">
+      <p id="confirm-text" class="dialog-text"></p>
+      <div class="dialog-actions">
+        <button class="btn secondary" value="cancel" id="confirm-cancel">Cancel</button>
+        <button class="btn primary" value="ok" id="confirm-ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}?v={{ v }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
