@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="LuckBox Logo">
+  <defs>
+    
+    <linearGradient id="coinRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7cf73" />
+      <stop offset="60%" stop-color="#e5ae43" />
+      <stop offset="100%" stop-color="#c98d24" />
+    </linearGradient>
+
+    <radialGradient id="coinFaceGrad" cx="48%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffe7a3" />
+      <stop offset="80%" stop-color="#f7cf73" />
+      <stop offset="100%" stop-color="#e5b34c" />
+    </radialGradient>
+
+    <linearGradient id="woodPlaqueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#473022" />
+      <stop offset="50%" stop-color="#362217" />
+      <stop offset="100%" stop-color="#27170e" />
+    </linearGradient>
+
+    <linearGradient id="diceBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bce3ff" />
+      <stop offset="100%" stop-color="#7bbdf2" />
+    </linearGradient>
+
+    <linearGradient id="handSkinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9e6d" />
+      <stop offset="100%" stop-color="#e87a48" />
+    </linearGradient>
+
+    <linearGradient id="goldCoinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe07d" />
+      <stop offset="100%" stop-color="#dfa328" />
+    </linearGradient>
+
+    
+    <pattern id="woodGrain" width="40" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 3 Q10 1, 20 3 T40 3" fill="none" stroke="#1b0f09" stroke-width="1.2" opacity="0.45" />
+      <path d="M0 8 Q12 10, 24 8 T40 8" fill="none" stroke="#5a3d2c" stroke-width="1" opacity="0.3" />
+    </pattern>
+
+    
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  
+  <g id="coin-base" filter="url(#softShadow)">
+    <ellipse cx="325" cy="300" rx="225" ry="238" fill="#d99b2c" />
+    
+    <g stroke="#c2851b" stroke-width="3" opacity="0.55">
+      <line x1="330" y1="68" x2="365" y2="76" />
+      <line x1="395" y1="90" x2="430" y2="104" />
+      <line x1="450" y1="128" x2="482" y2="148" />
+      <line x1="492" y1="178" x2="520" y2="205" />
+      <line x1="520" y1="238" x2="544" y2="270" />
+      <line x1="532" y1="305" x2="552" y2="338" />
+      <line x1="524" y1="372" x2="542" y2="405" />
+      <line x1="498" y1="432" x2="512" y2="462" />
+      <line x1="456" y1="482" x2="466" y2="508" />
+      <line x1="398" y1="518" x2="404" y2="536" />
+    </g>
+
+    
+    <circle cx="282" cy="300" r="236" fill="url(#coinRimGrad)" />
+    
+    <circle cx="282" cy="300" r="204" fill="#e5b34c" />
+    
+    <circle cx="282" cy="300" r="192" fill="url(#coinFaceGrad)" />
+  </g>
+
+  
+  <g id="coin-numbers" font-family="&#39;Segoe UI&#39;, Arial, sans-serif" fill="#111111">
+    <text x="288" y="146" font-size="27" font-weight="500" text-anchor="middle">12</text>
+    <text x="380" y="204" font-size="27" font-weight="500" text-anchor="middle">3</text>
+    <text x="415" y="352" font-size="27" font-weight="500" text-anchor="middle">8</text>
+    <text x="232" y="458" font-size="27" font-weight="500" text-anchor="middle">6</text>
+    <text x="162" y="410" font-size="27" font-weight="500" text-anchor="middle">9</text>
+    <text x="145" y="244" font-size="27" font-weight="500" text-anchor="middle">2</text>
+
+    
+    <text x="206" y="190" font-size="26" font-weight="500" fill="#1818a8" letter-spacing="1">G_ _ E</text>
+  </g>
+
+  
+  <g id="motion-arrows" fill="none" stroke="#0d0d0d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M 308 262 C 285 228, 232 228, 206 248" />
+    <path d="M 214 234 L 205 249 L 223 247" />
+
+    
+    <path d="M 341 334 C 346 354, 346 368, 342 376" />
+  </g>
+
+  
+  <g id="center-plaque" filter="url(#softShadow)">
+    <rect x="205" y="261" width="163" height="74" fill="url(#woodPlaqueGrad)" />
+    <rect x="205" y="261" width="163" height="74" fill="url(#woodGrain)" />
+
+    
+    <text x="286" y="302" font-family="Impact, &#39;Arial Black&#39;, sans-serif" font-size="44" font-weight="900" text-anchor="middle" fill="#e32222" stroke="#f5c518" stroke-width="1.4" letter-spacing="1.5">LUCK</text>
+
+    
+    <text x="289" y="329" font-family="Impact, &#39;Arial Black&#39;, sans-serif" font-size="25" font-weight="900" text-anchor="middle" fill="#f5d427" stroke="#1e120a" stroke-width="1.2" letter-spacing="2">BOX</text>
+  </g>
+
+  
+  <g id="dice-group" stroke="#141414" stroke-width="2" stroke-linejoin="round">
+    
+    <g transform="translate(384, 220) rotate(8)">
+      
+      <polygon points="14,0 44,4 32,16 2,12" fill="#d7eeff" />
+      
+      <polygon points="2,12 32,16 32,44 2,40" fill="url(#diceBlueGrad)" />
+      
+      <polygon points="32,16 44,4 44,32 32,44" fill="#8bc7f5" />
+
+      
+      <circle cx="19" cy="8" r="2.2" fill="#141414" stroke="none" />
+      <circle cx="12" cy="22" r="2.4" fill="#141414" stroke="none" />
+      <circle cx="22" cy="33" r="2.4" fill="#141414" stroke="none" />
+      <circle cx="38" cy="24" r="2.2" fill="#141414" stroke="none" />
+    </g>
+
+    
+    <g transform="translate(388, 262) rotate(5)">
+      
+      <ellipse cx="24" cy="44" rx="22" ry="5" fill="#9bd0f5" stroke="none" opacity="0.7" />
+      
+      <polygon points="12,0 44,4 32,15 0,11" fill="#d7eeff" />
+      
+      <polygon points="0,11 32,15 32,42 0,38" fill="url(#diceBlueGrad)" />
+      
+      <polygon points="32,15 44,4 44,31 32,42" fill="#8bc7f5" />
+
+      
+      <circle cx="10" cy="21" r="2.4" fill="#141414" stroke="none" />
+      <circle cx="22" cy="28" r="2.4" fill="#141414" stroke="none" />
+      <circle cx="38" cy="23" r="2.2" fill="#141414" stroke="none" />
+      <circle cx="38" cy="33" r="2.2" fill="#141414" stroke="none" />
+    </g>
+
+    
+    <g fill="none" stroke="#141414" stroke-width="1.8" stroke-linecap="round">
+      <path d="M 378 242 Q 377 255 385 263" />
+      <path d="M 434 235 Q 442 250 434 268" />
+    </g>
+  </g>
+
+  
+  <g id="hand-coins">
+    
+    <g transform="translate(142, 272) rotate(-25)">
+      <circle cx="0" cy="0" r="11" fill="url(#goldCoinGrad)" stroke="#9e6d12" stroke-width="1.5" />
+      <circle cx="0" cy="0" r="8.5" fill="none" stroke="#fff0a8" stroke-width="1" />
+      <path d="M -2 -4 C 2 -4, 3 -1, 1 1 L 2 5 L -3 5 L -2 1 C -4 -1, -4 -4, -2 -4 Z" fill="#b88218" />
+    </g>
+
+    
+    <g transform="translate(142, 304) rotate(12)">
+      <circle cx="0" cy="0" r="10.5" fill="url(#goldCoinGrad)" stroke="#9e6d12" stroke-width="1.5" />
+      <polygon points="0,-5 1.5,-1.5 5,-1.5 2.2,0.8 3.2,4.5 0,2.2 -3.2,4.5 -2.2,0.8 -5,-1.5 -1.5,-1.5" fill="#b88218" />
+    </g>
+
+    
+    <g transform="translate(120, 310)">
+      
+      <path d="M 10 22 C 3 22, 0 27, 4 32 C 1 36, 5 41, 10 41 C 8 45, 13 49, 19 48 L 38 45 C 44 44, 48 39, 48 33 L 48 16 C 48 11, 41 11, 40 16 L 38 28 L 22 25 C 17 24, 13 22, 10 22 Z" fill="url(#handSkinGrad)" stroke="#b85b30" stroke-width="1.4" stroke-linejoin="round" />
+      
+      <path d="M 32 45 L 48 38 L 55 51 L 37 58 Z" fill="#f5dfa6" stroke="#c7ab6b" stroke-width="1.2" />
+    </g>
+  </g>
+
+  
+  <g id="prize-wheel" transform="translate(362, 418)">
+    
+    <circle cx="0" cy="0" r="31" fill="#f7d560" stroke="#222222" stroke-width="1.8" />
+
+    
+    
+    <path d="M 0 0 L 0 -28 A 28 28 0 0 1 19.8 -19.8 Z" fill="#46a3ff" stroke="#222222" stroke-width="1.2" />
+    
+    <path d="M 0 0 L 19.8 -19.8 A 28 28 0 0 1 28 0 Z" fill="#f0544f" stroke="#222222" stroke-width="1.2" />
+    
+    <path d="M 0 0 L 28 0 A 28 28 0 0 1 19.8 19.8 Z" fill="#ffd426" stroke="#222222" stroke-width="1.2" />
+    
+    <path d="M 0 0 L 19.8 19.8 A 28 28 0 0 1 0 28 Z" fill="#46a3ff" stroke="#222222" stroke-width="1.2" />
+    
+    <path d="M 0 0 L 0 28 A 28 28 0 0 1 -19.8 19.8 Z" fill="#f0544f" stroke="#222222" stroke-width="1.2" />
+    
+    <path d="M 0 0 L -19.8 19.8 A 28 28 0 0 1 -28 0 Z" fill="#ffd426" stroke="#222222" stroke-width="1.2" />
+    
+    <path d="M 0 0 L -28 0 A 28 28 0 0 1 -19.8 -19.8 Z" fill="#46a3ff" stroke="#222222" stroke-width="1.2" />
+    
+    <path d="M 0 0 L -19.8 -19.8 A 28 28 0 0 1 0 -28 Z" fill="#f0544f" stroke="#222222" stroke-width="1.2" />
+
+    
+    <circle cx="0" cy="0" r="4.2" fill="#ffffff" stroke="#222222" stroke-width="1.4" />
+
+    
+    <polygon points="-5,-33 5,-33 0,-21" fill="#ffffff" stroke="#222222" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+</svg>

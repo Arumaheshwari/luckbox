@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LuckBox
 
 Six party games and a punishment wheel, built with **Flask** (Python) and plain HTML / CSS / JavaScript.
@@ -63,3 +64,7 @@ luckbox/
   **Reset to defaults** in the editor brings back the original 12.
 - All randomness uses the browser's `crypto` generator, so rolls, picks and spins are fair.
 - Fonts (Lilita One, Nunito) load from Google Fonts. Offline, the app falls back to system fonts.
+=======
+# luckbox
+LuckBox is a vibrant Python (Flask) party game-night web app featuring 3D interactive props, a big random number picker, a 5-second voice-enabled Indian Tambola auto-caller, a vowel-clue word game, and a customizable punishment wheel.
+>>>>>>> ddce894db8aad5f3238ec1d2fdc5d12ec6722c2d
